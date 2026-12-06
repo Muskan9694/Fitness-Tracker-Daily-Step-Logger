@@ -3,48 +3,43 @@
 #include <limits>
 using namespace std;
 
-// Base class: stores the user's profile.
 class UserProfile {
 protected:
     string name;
 
 public:
-    // Default constructor
+    
     UserProfile() : name("Guest") {
         cout << "UserProfile default constructor called." << endl;
     }
 
-    // Parameterized constructor
     UserProfile(const string& userName) : name(userName) {
         cout << "UserProfile parameterized constructor called." << endl;
     }
 
-    // Copy constructor
     UserProfile(const UserProfile& other) : name(other.name) {
         cout << "UserProfile copy constructor called." << endl;
     }
 
-    // Virtual destructor
     virtual ~UserProfile() {
         cout << "UserProfile destructor called." << endl;
     }
 };
 
-// Derived class: manages the fitness tracker's weekly step records.
 class FitnessTracker : public UserProfile {
 private:
     int dailyGoal;
-    int* steps;       // Dynamically allocated array for up to 7 days
+    int* steps;       
     int count;
 
 public:
-    // Default constructor
+    
     FitnessTracker()
         : UserProfile(), dailyGoal(5000), steps(new int[7]{}), count(0) {
         cout << "FitnessTracker default constructor called." << endl;
     }
 
-    // Parameterized constructor
+    
     FitnessTracker(const string& userName, int goal)
         : UserProfile(userName),
           dailyGoal(goal > 0 ? goal : 5000),
@@ -53,7 +48,7 @@ public:
         cout << "FitnessTracker parameterized constructor called." << endl;
     }
 
-    // Copy constructor: performs a deep copy of the dynamic array.
+    
     FitnessTracker(const FitnessTracker& other)
         : UserProfile(other),
           dailyGoal(other.dailyGoal),
@@ -65,7 +60,7 @@ public:
         cout << "FitnessTracker copy constructor called." << endl;
     }
 
-    // Add step count for one day.
+    
     void addSteps() {
         if (count >= 7) {
             cout << "All 7 days have already been recorded." << endl;
@@ -86,7 +81,6 @@ public:
         cout << "Step count saved." << endl;
     }
 
-    // Display weekly report.
     void displayReport() const {
         int total = 0;
         int daysGoalAchieved = 0;
@@ -123,7 +117,6 @@ public:
         cout << "====================================\n";
     }
 
-    // Destructor: releases dynamically allocated memory.
     ~FitnessTracker() override {
         delete[] steps;
         steps = nullptr;
@@ -135,7 +128,7 @@ public:
 int main() {
     cout << "===== FITNESS TRACKER: DAILY STEP LOGGER =====\n\n";
 
-    // Demonstrates the default constructor.
+    
     cout << "--- Creating a default tracker ---\n";
     FitnessTracker defaultTracker;
 
@@ -155,7 +148,7 @@ int main() {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
-    // Demonstrates the parameterized constructor.
+   
     cout << "\n--- Creating your tracker ---\n";
     FitnessTracker user(userName, goal);
 
@@ -185,7 +178,7 @@ int main() {
             break;
 
         case 3: {
-            // Demonstrates the copy constructor and deep copying.
+            
             cout << "\n--- Creating a copy of the tracker ---\n";
             FitnessTracker copiedUser(user);
             cout << "\nCopied tracker's report:\n";
